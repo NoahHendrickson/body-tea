@@ -1,3 +1,6 @@
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+import storybook from "eslint-plugin-storybook";
+
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
@@ -20,6 +23,13 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  {
+    rules: {
+      // Catches JSX like <Link> without an import — a common cause of blank 500 pages.
+      "react/jsx-no-undef": "error",
+    },
+  },
+  ...storybook.configs["flat/recommended"],
 ];
 
 export default eslintConfig;

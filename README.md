@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Body Tea
 
-## Getting Started
+Minimalist fitness logging app. Type workouts in natural language during an in-app chat session; the app extracts sets, reps, and weight automatically.
 
-First, run the development server:
+## Stack
+
+- **Next.js 15** (App Router) on **Vercel**
+- **Supabase** (Postgres, Auth, Realtime)
+- **UI:** shadcn/ui + Tailwind (dark theme) + Storybook
+- **Parsing (Phase 1):** caber + regex (Tier 1 only)
+
+## Prerequisites
+
+- Node.js 20+
+- A [Supabase](https://supabase.com) project (free tier)
+
+## Setup
+
+### 1. Clone and install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Supabase project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a project at [supabase.com/dashboard](https://supabase.com/dashboard)
+2. Run the migration in **SQL Editor** (or via Supabase CLI):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```
+   supabase/migrations/001_initial.sql
+   ```
 
-## Learn More
+3. Enable **Email** auth under Authentication → Providers (magic link)
+4. Add redirect URL: `http://localhost:3000/callback` (and your production URL after deploy)
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.local.example .env.local
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Fill in:
 
-## Deploy on Vercel
+| Variable | Where to find it |
+|----------|------------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API |
+| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API (server only) |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` locally |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 4. Run locally
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev          # http://localhost:3000
+npm run storybook    # http://localhost:6006
+npm run test         # parser unit tests
+npm run build        # production build
+npm run lint         # ESLint
+```
+
+## Deploy to Vercel
+
+1. Push to GitHub and import the repo in [Vercel](https://vercel.com)
+2. Add the same env vars in the Vercel dashboard
+3. Set `NEXT_PUBLIC_SITE_URL` to your production URL
+4. Add `https://your-domain.com/callback` to Supabase Auth redirect URLs
+
+## Phase 1 verification
+
+See [docs/HANDOFF.md](./docs/HANDOFF.md) §14 for the full checklist. Core loop:
+
+1. Sign in via magic link
+2. Start workout (or type first message)
+3. Log `3x12 bench press 135` — sidebar updates within ~2s
+4. Log `50 ab crunches` — day title updates
+5. Finish workout — timeline shows full log
+6. Refresh — data persists
+
+## Docs
+
+| File | Purpose |
+|------|---------|
+| [docs/HANDOFF.md](./docs/HANDOFF.md) | Product spec, data model, architecture |
+| [docs/PLAN.md](./docs/PLAN.md) | Phased task checklist |
+
+## UI mockup
+
+Reference: `.cursor/projects/Users-noey-Developer-body-tea/assets/image-f57133c4-a41d-4b0c-a3d6-35b1f548c674.png`
