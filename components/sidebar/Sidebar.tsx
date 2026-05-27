@@ -6,20 +6,21 @@ import { createSession } from "@/app/actions/session";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { formatDisplayDate } from "@/lib/date";
 import { Plus } from "@/lib/icons";
 import { formatSessionLabel, groupLogsByDate } from "@/lib/session-label";
 import type { WorkoutLogWithDetails } from "@/lib/types";
 import { LogTreeItem } from "./LogTreeItem";
+import { SidebarProfile } from "./SidebarProfile";
 import { useActiveLogRealtime } from "./useActiveLogRealtime";
 
 interface SidebarProps {
   logs: WorkoutLogWithDetails[];
   activeLogId?: string | null;
   todayDate?: string;
+  userEmail?: string | null;
 }
 
-export function Sidebar({ logs: initialLogs, activeLogId, todayDate }: SidebarProps) {
+export function Sidebar({ logs: initialLogs, activeLogId, todayDate, userEmail }: SidebarProps) {
   const [logs, setLogs] = useState(initialLogs);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
@@ -85,7 +86,7 @@ export function Sidebar({ logs: initialLogs, activeLogId, todayDate }: SidebarPr
   };
 
   return (
-    <aside className="flex h-full w-60 shrink-0 flex-col border-r border-border bg-background">
+    <aside className="glass-surface flex h-full w-60 shrink-0 flex-col border-r">
       <div className="flex items-center justify-between gap-2 px-4 py-5">
         <button
           type="button"
@@ -110,23 +111,19 @@ export function Sidebar({ logs: initialLogs, activeLogId, todayDate }: SidebarPr
       <Separator />
 
       <ScrollArea className="flex-1 px-2 py-3">
-        <div className="space-y-3">
+        <div className="space-y-1">
           {groupedLogs.map(({ date, log }) => (
-            <div key={date} className="space-y-1">
-              <p className="px-2 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                {formatDisplayDate(date)}
-              </p>
-              <LogTreeItem
-                log={log}
-                label={formatSessionLabel(log)}
-                todayDate={todayDate}
-                expanded={expandedIds.has(log.id)}
-                onExpandedChange={(open) => toggleExpanded(log.id, open)}
-                selectedEntryId={selectedEntryId}
-                onSelectEntry={handleSelectEntry}
-                selected={selectedLogId === log.id}
-              />
-            </div>
+            <LogTreeItem
+              key={date}
+              log={log}
+              label={formatSessionLabel(log)}
+              todayDate={todayDate}
+              expanded={expandedIds.has(log.id)}
+              onExpandedChange={(open) => toggleExpanded(log.id, open)}
+              selectedEntryId={selectedEntryId}
+              onSelectEntry={handleSelectEntry}
+              selected={selectedLogId === log.id}
+            />
           ))}
           {logs.length === 0 && (
             <p className="px-2 py-4 text-xs text-muted-foreground">
@@ -135,6 +132,11 @@ export function Sidebar({ logs: initialLogs, activeLogId, todayDate }: SidebarPr
           )}
         </div>
       </ScrollArea>
+
+      <Separator />
+      <div className="p-2">
+        <SidebarProfile userEmail={userEmail} />
+      </div>
     </aside>
   );
 }

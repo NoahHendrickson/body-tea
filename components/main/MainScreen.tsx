@@ -49,26 +49,31 @@ export function MainScreen({
                 Past workouts will appear here.
               </p>
             ) : (
-              <div className="space-y-8">
-                {pastLogs.map((log) => (
-                  <div
-                    key={log.id}
-                    id={`log-${log.date}`}
-                    className="flex gap-4"
-                  >
-                    <div className="flex flex-col items-center pt-6">
-                      <span className="size-2 shrink-0 rounded-full bg-muted-foreground/50" />
-                      <span className="mt-2 w-px flex-1 bg-border" />
+              <div className="relative">
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-1 w-px bg-border"
+                  aria-hidden
+                />
+                <div className="space-y-8">
+                  {pastLogs.map((log) => (
+                    <div
+                      key={log.id}
+                      id={`log-${log.date}`}
+                      className="flex gap-4"
+                    >
+                      <div className="flex w-2 shrink-0 items-center justify-center self-stretch">
+                        <span className="relative z-10 size-2 shrink-0 rounded-full bg-muted-foreground/50" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <LogSection
+                          log={log}
+                          variant="timeline"
+                          highlightEntryId={highlightEntryId}
+                        />
+                      </div>
                     </div>
-                    <div className="min-w-0 flex-1 pb-2">
-                      <LogSection
-                        log={log}
-                        variant="timeline"
-                        highlightEntryId={highlightEntryId}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             )}
           </div>

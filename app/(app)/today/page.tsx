@@ -1,6 +1,7 @@
 import { MainScreen } from "@/components/main/MainScreen";
 import { getLogs, getTodayLog } from "@/app/actions/session";
 import { getTodayDate } from "@/lib/supabase/auth-context";
+import { withDevPastLogs } from "@/lib/mocks/workout-data";
 import { groupLogsByDate } from "@/lib/session-label";
 
 export default async function TodayPage() {
@@ -13,7 +14,7 @@ export default async function TodayPage() {
     [todayLog, pastLogs] = await Promise.all([
       getTodayLog(),
       getLogs().then((logs) =>
-        groupLogsByDate(logs)
+        groupLogsByDate(withDevPastLogs(logs))
           .filter(({ date }) => date !== todayDate)
           .map(({ log }) => log)
       ),

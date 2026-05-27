@@ -9,6 +9,7 @@ import {
 import type { WorkoutLogWithDetails } from "@/lib/types";
 import { MessageBubble } from "@/components/session/MessageBubble";
 import { EditableEntry } from "@/components/session/EditableEntry";
+import { PastDaySummary } from "@/components/timeline/PastDaySummary";
 import { cn } from "@/lib/utils";
 
 interface LogSectionProps {
@@ -55,62 +56,67 @@ export function LogSection({
         <CardContent
           className={cn("space-y-4 p-6", isTimeline && "px-8 pb-8 pt-4")}
         >
-          {!isTimeline && log.title && (
-            <p className="pb-2 text-sm font-medium text-foreground">
-              {log.title}
-            </p>
-          )}
+          {isTimeline ? (
+            <PastDaySummary entries={log.exercise_entries} />
+          ) : (
+            <>
+              {log.title && (
+                <p className="pb-2 text-sm font-medium text-foreground">
+                  {log.title}
+                </p>
+              )}
 
-          {log.session_messages.length === 0 && orphanEntries.length === 0 && (
-            <p className="text-sm text-muted-foreground">No entries recorded.</p>
-          )}
+              {log.session_messages.length === 0 && orphanEntries.length === 0 && (
+                <p className="text-sm text-muted-foreground">No entries recorded.</p>
+              )}
 
-          {log.session_messages.map((msg, index) => (
-            <div key={msg.id}>
-              {index > 0 && <Separator className="my-4" />}
-              <div className="space-y-2">
-                {!isTimeline &&
-                  (msg.role === "user" ? (
-                    <MessageBubble role="user" text={msg.raw_text} />
-                  ) : (
-                    <MessageBubble role="system" text={msg.raw_text} />
-                  ))}
-                {entriesByMessage.get(msg.id)?.map((entry) => (
-                  <div
-                    key={entry.id}
-                    id={`entry-${entry.id}`}
-                    className={
-                      highlightEntryId === entry.id
-                        ? "rounded-md ring-1 ring-muted"
-                        : undefined
-                    }
-                  >
-                    <EditableEntry
-                      entry={entry}
-                      confidence={entry.parse_confidence ?? undefined}
-                    />
+              {log.session_messages.map((msg, index) => (
+                <div key={msg.id}>
+                  {index > 0 && <Separator className="my-4" />}
+                  <div className="space-y-2">
+                    {msg.role === "user" ? (
+                      <MessageBubble role="user" text={msg.raw_text} />
+                    ) : (
+                      <MessageBubble role="system" text={msg.raw_text} />
+                    )}
+                    {entriesByMessage.get(msg.id)?.map((entry) => (
+                      <div
+                        key={entry.id}
+                        id={`entry-${entry.id}`}
+                        className={
+                          highlightEntryId === entry.id
+                            ? "rounded-md ring-1 ring-muted"
+                            : undefined
+                        }
+                      >
+                        <EditableEntry
+                          entry={entry}
+                          confidence={entry.parse_confidence ?? undefined}
+                        />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-          ))}
+                </div>
+              ))}
 
-          {orphanEntries.map((entry) => (
-            <div
-              key={entry.id}
-              id={`entry-${entry.id}`}
-              className={
-                highlightEntryId === entry.id
-                  ? "rounded-md ring-1 ring-muted"
-                  : undefined
-              }
-            >
-              <EditableEntry
-                entry={entry}
-                confidence={entry.parse_confidence ?? undefined}
-              />
-            </div>
-          ))}
+              {orphanEntries.map((entry) => (
+                <div
+                  key={entry.id}
+                  id={`entry-${entry.id}`}
+                  className={
+                    highlightEntryId === entry.id
+                      ? "rounded-md ring-1 ring-muted"
+                      : undefined
+                  }
+                >
+                  <EditableEntry
+                    entry={entry}
+                    confidence={entry.parse_confidence ?? undefined}
+                  />
+                </div>
+              ))}
+            </>
+          )}
         </CardContent>
       </Card>
     </section>

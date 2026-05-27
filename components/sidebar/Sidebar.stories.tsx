@@ -15,6 +15,7 @@ export const ThreeDayList: Story = {
   args: {
     logs: mockWorkoutLogs,
     activeLogId: mockWorkoutLogs[0].id,
+    userEmail: "you@example.com",
   },
   render: (args) => (
     <div className="h-[500px]">

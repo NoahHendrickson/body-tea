@@ -49,7 +49,7 @@ export function SessionCompose({
         className
       )}
     >
-      <div className="relative mx-auto w-full max-w-xl rounded-[32px] border border-white/8 bg-surface-raised p-4">
+      <div className="relative mx-auto w-full max-w-xl rounded-[24px] border border-white/8 bg-surface-raised p-4">
         <Textarea
           ref={textareaRef}
           value={value}
@@ -70,7 +70,7 @@ export function SessionCompose({
           onClick={handleSubmit}
           disabled={!canSubmit}
           aria-label="Submit workout"
-          className="absolute right-3 bottom-3 hover:bg-primary/90 disabled:opacity-40"
+          className="absolute right-3 bottom-3 rounded-[10px] hover:bg-primary/90 disabled:opacity-40"
         >
           <ArrowUp weight="bold" className="size-4" />
         </Button>

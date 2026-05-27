@@ -25,7 +25,38 @@ export const HighlightedEntry: Story = {
 
 export const TimelineVariant: Story = {
   args: {
-    log: mockWorkoutLog,
+    log: {
+      ...mockWorkoutLog,
+      date: "2026-05-25",
+      title: null,
+      session_messages: [],
+      exercise_entries: [
+        {
+          id: "entry-run",
+          workout_log_id: mockWorkoutLog.id,
+          session_message_id: null,
+          name: "ran",
+          muscle_groups: ["cardio"],
+          sets: [{ distance: 5, distanceUnit: "miles" }],
+          source: "chat",
+          parse_confidence: 0.9,
+          created_at: "2026-05-25T08:00:00Z",
+          updated_at: "2026-05-25T08:00:00Z",
+        },
+        {
+          id: "entry-pushup",
+          workout_log_id: mockWorkoutLog.id,
+          session_message_id: null,
+          name: "did pushup",
+          muscle_groups: ["chest"],
+          sets: [{ reps: 20 }],
+          source: "chat",
+          parse_confidence: 0.9,
+          created_at: "2026-05-25T08:30:00Z",
+          updated_at: "2026-05-25T08:30:00Z",
+        },
+      ],
+    },
     variant: "timeline",
   },
 };

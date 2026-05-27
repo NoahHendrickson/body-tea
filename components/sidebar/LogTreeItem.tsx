@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Badge } from "@/components/ui/badge";
 import type { ExerciseEntry, WorkoutLogWithDetails } from "@/lib/types";
+import { formatDisplayDate } from "@/lib/date";
 import { formatEntrySummary } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ExerciseTreeItem } from "./ExerciseTreeItem";
@@ -54,42 +55,46 @@ export function LogTreeItem({
 
   return (
     <Collapsible open={expanded} onOpenChange={onExpandedChange}>
-      <div className="flex items-center gap-1">
-        <CollapsibleTrigger
-          className={cn(
-            "group/row flex min-w-0 flex-1 items-center rounded-md text-left transition-colors hover:bg-muted/50",
-            (expanded || isSelected) && "bg-muted/50"
+      <CollapsibleTrigger
+        className={cn(
+          "group/row flex w-full min-w-0 items-center gap-1 rounded-md text-left transition-colors hover:bg-muted/50",
+          (expanded || isSelected) && "bg-muted/50"
+        )}
+        aria-label={expanded ? "Collapse session" : "Expand session"}
+        onClick={navigateToLog}
+      >
+        <span className="inline-flex size-8 shrink-0 items-center justify-center text-muted-foreground">
+          <Barbell className="size-4 group-hover/row:hidden" aria-hidden />
+          {expanded ? (
+            <CaretDown className="hidden size-3.5 group-hover/row:block" />
+          ) : (
+            <CaretRight className="hidden size-3.5 group-hover/row:block" />
           )}
-          aria-label={expanded ? "Collapse session" : "Expand session"}
-          onClick={navigateToLog}
-        >
-          <span className="inline-flex size-8 shrink-0 items-center justify-center text-muted-foreground">
-            <Barbell className="size-4 group-hover/row:hidden" aria-hidden />
-            {expanded ? (
-              <CaretDown className="hidden size-3.5 group-hover/row:block" />
-            ) : (
-              <CaretRight className="hidden size-3.5 group-hover/row:block" />
-            )}
-          </span>
+        </span>
 
-          <span
-            className={cn(
-              "flex min-w-0 flex-1 items-center py-1.5 pr-2 text-sm",
-              (expanded || isSelected) && "font-medium"
-            )}
-          >
-            <span className="truncate">{label}</span>
-          </span>
-        </CollapsibleTrigger>
+        <span
+          className={cn(
+            "flex min-w-0 flex-1 items-center py-1.5 text-sm",
+            (expanded || isSelected) && "font-medium"
+          )}
+        >
+          <span className="truncate">{label}</span>
+        </span>
 
         {isActive && (
-          <Badge variant="secondary" className="mr-1 shrink-0 text-[10px]">
-            Live
+          <Badge variant="secondary" className="shrink-0 text-[10px]">
+            Today
           </Badge>
         )}
-      </div>
 
-      <CollapsibleContent className="ml-5 space-y-0.5 border-l border-border pl-2">
+        {!isToday && (
+          <span className="mr-1 shrink-0 text-[10px] tabular-nums text-muted-foreground">
+            {formatDisplayDate(log.date)}
+          </span>
+        )}
+      </CollapsibleTrigger>
+
+      <CollapsibleContent className="space-y-0.5">
         {log.exercise_entries.map((entry: ExerciseEntry) => (
           <ExerciseTreeItem
             key={entry.id}
@@ -100,9 +105,11 @@ export function LogTreeItem({
           />
         ))}
         {log.exercise_entries.length === 0 && (
-          <div className="flex items-center gap-2 px-2 py-1 text-xs text-muted-foreground">
-            <Circle className="size-2 fill-current" />
-            No exercises yet
+          <div className="flex items-center text-xs text-muted-foreground">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center">
+              <Circle weight="fill" className="size-2 fill-current" />
+            </span>
+            <span className="py-1.5 pr-2">No exercises yet</span>
           </div>
         )}
       </CollapsibleContent>

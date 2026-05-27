@@ -121,4 +121,92 @@ export const mockWorkoutLogs: WorkoutLogWithDetails[] = [
   },
 ];
 
+/** Hardcoded past logs for local UI testing — remove before shipping */
+export const devPastLogs: WorkoutLogWithDetails[] = [
+  {
+    id: "dev-log-1",
+    user_id: "dev",
+    date: "2026-05-24",
+    title: null,
+    status: "completed",
+    created_at: "2026-05-24T08:00:00Z",
+    updated_at: "2026-05-24T08:00:00Z",
+    session_messages: [],
+    exercise_entries: [
+      {
+        id: "dev-entry-1",
+        workout_log_id: "dev-log-1",
+        session_message_id: null,
+        name: "squat",
+        muscle_groups: ["legs"],
+        sets: [
+          { reps: 5, weight: 225, unit: "lb" },
+          { reps: 5, weight: 225, unit: "lb" },
+        ],
+        source: "chat",
+        parse_confidence: 0.9,
+        created_at: "2026-05-24T08:00:00Z",
+        updated_at: "2026-05-24T08:00:00Z",
+      },
+      {
+        id: "dev-entry-2",
+        workout_log_id: "dev-log-1",
+        session_message_id: null,
+        name: "deadlift",
+        muscle_groups: ["back"],
+        sets: [{ reps: 3, weight: 315, unit: "lb" }],
+        source: "chat",
+        parse_confidence: 0.9,
+        created_at: "2026-05-24T08:30:00Z",
+        updated_at: "2026-05-24T08:30:00Z",
+      },
+    ],
+  },
+  {
+    id: "dev-log-2",
+    user_id: "dev",
+    date: "2026-05-23",
+    title: null,
+    status: "completed",
+    created_at: "2026-05-23T07:00:00Z",
+    updated_at: "2026-05-23T07:00:00Z",
+    session_messages: [],
+    exercise_entries: [
+      {
+        id: "dev-entry-3",
+        workout_log_id: "dev-log-2",
+        session_message_id: null,
+        name: "walk",
+        muscle_groups: ["cardio"],
+        sets: [{ distance: 3, distanceUnit: "miles" }],
+        source: "chat",
+        parse_confidence: 0.9,
+        created_at: "2026-05-23T07:00:00Z",
+        updated_at: "2026-05-23T07:00:00Z",
+      },
+      {
+        id: "dev-entry-4",
+        workout_log_id: "dev-log-2",
+        session_message_id: null,
+        name: "did pullup",
+        muscle_groups: ["back"],
+        sets: [{ reps: 15 }],
+        source: "chat",
+        parse_confidence: 0.9,
+        created_at: "2026-05-23T07:30:00Z",
+        updated_at: "2026-05-23T07:30:00Z",
+      },
+    ],
+  },
+];
+
+export function withDevPastLogs(
+  logs: WorkoutLogWithDetails[]
+): WorkoutLogWithDetails[] {
+  const existingDates = new Set(logs.map((log) => log.date));
+  return [...logs, ...devPastLogs.filter((log) => !existingDates.has(log.date))].sort(
+    (a, b) => b.date.localeCompare(a.date)
+  );
+}
+
 export const mockWorkoutLog = mockWorkoutLogs[0];

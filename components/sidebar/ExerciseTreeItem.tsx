@@ -24,13 +24,17 @@ export function ExerciseTreeItem({
     <Tooltip>
       <TooltipTrigger
         className={cn(
-          "flex h-auto w-full items-center gap-2 rounded-md px-2 py-1 text-left text-xs font-normal text-muted-foreground hover:bg-muted/50",
+          "flex h-auto w-full min-w-0 items-center rounded-md text-left text-xs font-normal text-muted-foreground hover:bg-muted/50",
           selected && "bg-muted text-foreground"
         )}
         onClick={onSelect}
       >
-        <Circle className="size-2 shrink-0 fill-current" />
-        <span className="truncate">{label}</span>
+        <span className="inline-flex size-8 shrink-0 items-center justify-center">
+          <Circle weight="fill" className="size-2 fill-current" />
+        </span>
+        <span className="flex min-w-0 flex-1 items-center py-1.5 pr-2">
+          <span className="truncate">{label}</span>
+        </span>
       </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>
     </Tooltip>

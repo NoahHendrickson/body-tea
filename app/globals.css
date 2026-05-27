@@ -172,6 +172,7 @@
   [data-slot="select-scroll-down-button"],
   [data-slot="checkbox"]:not([data-disabled]),
   [data-slot="switch"]:not([data-disabled]),
+  [data-slot="dropdown-menu-trigger"],
   [data-slot="tooltip-trigger"],
   label[data-slot="label"] {
     @apply cursor-pointer;
@@ -190,4 +191,8 @@
   body {
     @apply bg-background font-sans text-base text-foreground;
   }
+}
+
+@utility glass-surface {
+  @apply bg-background/82 backdrop-blur-lg border-border/60;
 }
